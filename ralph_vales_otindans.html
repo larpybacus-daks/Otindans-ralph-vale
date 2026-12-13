@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Ralph Vales Otindans</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(130deg,#172554,#1d4ed8);color:white;padding:28px 18px 24px}
+.wrap{max-width:1000px;margin:auto}header .eyebrow{opacity:.8;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:5px 0;font-size:clamp(25px,5vw,38px);letter-spacing:-.04em}header p{margin:0;color:#dbeafe}
+main{max-width:1000px;margin:22px auto;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 22px #0f172a08}
+.panel h2{margin:0 0 4px;font-size:20px}.sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+button.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--pale);color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+button.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;border-radius:9px;padding:7px 10px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.entry{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.entry strong{display:block}.meta{color:var(--muted);font-size:13px}.empty{padding:22px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:12px}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:12px;color:#1e40af;font-size:13px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+.hidden{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}.entry{flex-direction:column}.entry button{align-self:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Student class hub</div>
+<h1>Ralph Vales Otindans</h1>
+<p>Schedules, announcements, and deadlines for Sections 1A, 1B, and 1C.</p>
+</div></header>
+<main>
+<nav class="tabs" aria-label="Choose section">
+<button class="tab active" data-section="1A">Section 1A</button>
+<button class="tab" data-section="1B">Section 1B</button>
+<button class="tab" data-section="1C">Section 1C</button>
+</nav>
+<section class="panel">
+<h2 id="sectionTitle">Section 1A Dashboard</h2>
+<p class="sub">Choose a section above to view or add its class information.</p>
+<div class="grid">
+<div><label for="day">Day</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+<div><label for="time">Time</label><input id="time" type="text" placeholder="e.g. 8:00 AM – 9:30 AM"></div>
+<div><label for="subject">Subject</label><input id="subject" placeholder="e.g. Mathematics"></div>
+<div><label for="teacher">Teacher / Room</label><input id="teacher" placeholder="e.g. Mr. Santos / Room 204"></div>
+</div>
+<div class="actions"><button class="primary" id="addSchedule">Add to schedule</button></div>
+<div id="scheduleList"></div>
+</section>
+
+<section class="panel">
+<h2>Exam Schedule</h2><p class="sub">Students can add exam details for the selected section.</p>
+<div class="grid">
+<div><label for="examSubject">Subject</label><input id="examSubject" placeholder="e.g. General Mathematics"></div>
+<div><label for="examDate">Exam date</label><input id="examDate" type="date"></div>
+<div><label for="examTime">Time</label><input id="examTime" placeholder="e.g. 9:00 AM – 10:30 AM"></div>
+<div><label for="examRoom">Room / Venue</label><input id="examRoom" placeholder="e.g. Room 204"></div>
+</div>
+<div class="actions"><button class="primary" id="addExam">Add exam schedule</button></div>
+<div id="examList"></div>
+</section>
+<section class="panel">
+<h2>Owner Dashboard</h2><p class="sub">Owner tools for Ralph Vales Otindans. Owner access on this version is saved only in this browser.</p>
+<div id="ownerStatus" class="meta">Viewing as a student / visitor.</div>
+<div class="actions"><button class="secondary" id="ownerToggle">Enter owner mode</button></div>
+<div id="ownerTools" class="hidden">
+<div class="notice">Owner mode lets you manage the information stored in this browser. For owner-only access across the internet, the site needs online hosting with a secure login and shared database.</div>
+<label for="ownerPin" style="margin-top:12px">Set an owner PIN on this device</label>
+<input id="ownerPin" type="password" placeholder="Create a PIN for this browser">
+<div class="actions"><button class="primary" id="saveOwnerPin">Save local PIN</button><button class="danger" id="ownerLogout">Exit owner mode</button></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Announcements</h2><p class="sub">Post reminders or important class updates for the selected section.</p>
+<label for="announcement">Announcement</label><textarea id="announcement" placeholder="Write an announcement..."></textarea>
+<div class="actions"><button class="primary" id="addAnnouncement">Post announcement</button></div>
+<div id="announcementList"></div>
+</section>
+<section class="panel">
+<h2>Deadlines & Tasks</h2><p class="sub">Keep track of activities, projects, and due dates.</p>
+<div class="grid">
+<div><label for="task">Task / Activity</label><input id="task" placeholder="e.g. Research proposal"></div>
+<div><label for="due">Due date</label><input id="due" type="date"></div>
+</div>
+<div class="actions"><button class="primary" id="addTask">Add deadline</button></div>
+<div id="taskList"></div>
+</section>
+<div class="notice"><strong>Note:</strong> This starter version saves entries in the current browser on the device being used. It does not yet sync changes between classmates or devices. For shared class schedules, it needs an online database and hosting.</div>
+<footer>Ralph Vales Otindans · Class Hub</footer>
+</main>
+<script>
+const sections=['1A','1B','1C'];let current='1A';
+const blank=()=>({schedule:[],exams:[],announcements:[],tasks:[]});
+let data={};try{data=JSON.parse(localStorage.getItem('ralphOtindansHub')||'{}')}catch(e){data={}}
+sections.forEach(s=>{if(!data[s])data[s]=blank();if(!data[s].exams)data[s].exams=[];});
+const save=()=>localStorage.setItem('ralphOtindansHub',JSON.stringify(data));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function list(el,items,render){el.innerHTML=items.length?items.map(render).join(''):'<div class="empty">Nothing added yet.</div>'}
+function refresh(){
+ document.getElementById('sectionTitle').textContent=`Section ${current} Dashboard`;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.section===current));
+ const d=data[current];
+ list(document.getElementById('scheduleList'),d.schedule,(x,i)=>`<div class="entry"><div><strong>${esc(x.subject)}</strong><div class="meta">${esc(x.day)} · ${esc(x.time)} · ${esc(x.teacher||'No room/teacher added')}</div></div><button class="danger" onclick="removeItem('schedule',${i})">Delete</button></div>`));
+ list(document.getElementById('examList'),d.exams,(x,i)=>`<div class="entry"><div><strong>${esc(x.subject)}</strong><div class="meta">${esc(x.date)} · ${esc(x.time)} · ${esc(x.room||'No room added')}</div></div><button class="danger" onclick="removeItem('exams',${i})">Delete</button></div>`));
+ list(document.getElementById('announcementList'),d.announcements,(x,i)=>`<div class="entry"><div>${esc(x.text)}<div class="meta">${esc(x.date)}</div></div><button class="danger" onclick="removeItem('announcements',${i})">Delete</button></div>`));
+ list(document.getElementById('taskList'),d.tasks,(x,i)=>`<div class="entry"><div><strong>${esc(x.task)}</strong><div class="meta">Due: ${esc(x.due||'No date set')}</div></div><button class="danger" onclick="removeItem('tasks',${i})">Delete</button></div>`));
+}
+window.removeItem=(type,index)=>{data[current][type].splice(index,1);save();refresh()};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.section;refresh()}));
+document.getElementById('addSchedule').addEventListener('click',()=>{
+ const subject=document.getElementById('subject').value.trim(),time=document.getElementById('time').value.trim();
+ if(!subject||!time){alert('Please enter at least the subject and time.');return}
+ data[current].schedule.push({day:document.getElementById('day').value,time,subject,teacher:document.getElementById('teacher').value.trim()});
+ ['subject','time','teacher'].forEach(id=>document.getElementById(id).value='');save();refresh();
+});
+document.getElementById('addAnnouncement').addEventListener('click',()=>{
+ const text=document.getElementById('announcement').value.trim();if(!text){alert('Please write an announcement first.');return}
+ data[current].announcements.unshift({text,date:new Date().toLocaleString()});document.getElementById('announcement').value='';save();refresh();
+});
+document.getElementById('addTask').addEventListener('click',()=>{
+ const task=document.getElementById('task').value.trim();if(!task){alert('Please enter a task or activity.');return}
+ data[current].tasks.push({task,due:document.getElementById('due').value});document.getElementById('task').value='';document.getElementById('due').value='';save();refresh();
+});
+
+let ownerMode=false;
+function updateOwnerUI(){
+ document.getElementById('ownerStatus').textContent=ownerMode?'Owner mode is active in this browser.':'Viewing as a student / visitor.';
+ document.getElementById('ownerTools').classList.toggle('hidden',!ownerMode);
+ document.getElementById('ownerToggle').classList.toggle('hidden',ownerMode);
+}
+document.getElementById('ownerToggle').addEventListener('click',()=>{
+ const saved=localStorage.getItem('ralphOtindansOwnerPin');
+ if(saved){
+   const attempt=prompt('Enter your owner PIN:');
+   if(attempt!==saved){alert('Incorrect PIN.');return;}
+ } else {
+   if(!confirm('No owner PIN is set on this browser yet. Continue into owner mode and set one?'))return;
+ }
+ ownerMode=true;updateOwnerUI();
+});
+document.getElementById('saveOwnerPin').addEventListener('click',()=>{
+ const pin=document.getElementById('ownerPin').value.trim();
+ if(pin.length<4){alert('Use at least 4 characters for the demo PIN.');return;}
+ localStorage.setItem('ralphOtindansOwnerPin',pin);
+ document.getElementById('ownerPin').value='';
+ alert('Owner PIN saved on this browser.');
+});
+document.getElementById('ownerLogout').addEventListener('click',()=>{ownerMode=false;updateOwnerUI()});
+document.getElementById('addExam').addEventListener('click',()=>{
+ const subject=document.getElementById('examSubject').value.trim();
+ const date=document.getElementById('examDate').value;
+ const time=document.getElementById('examTime').value.trim();
+ if(!subject||!date||!time){alert('Please enter the exam subject, date, and time.');return;}
+ data[current].exams.push({subject,date,time,room:document.getElementById('examRoom').value.trim()});
+ ['examSubject','examDate','examTime','examRoom'].forEach(id=>document.getElementById(id).value='');
+ save();refresh();
+});
+updateOwnerUI();
+refresh();
+</script>
+</body></html>
